@@ -42,10 +42,9 @@ if [ ! -f "$PROJECT_DIR/web/index.html" ]; then
   exit 1
 fi
 
-echo "[4/5] Setting up your password..."
-read -r -s -p "Create access password (minimum 8 characters): " PASS1
+read -r -s -p "Create access password (minimum 8 characters): " PASS1 </dev/tty
 echo
-read -r -s -p "Confirm password: " PASS2
+read -r -s -p "Confirm password: " PASS2 </dev/tty
 echo
 
 if [ "$PASS1" != "$PASS2" ] || [ "${#PASS1}" -lt 8 ]; then
